@@ -29,6 +29,6 @@ object DatabaseModule {
 
     @Provides
     @Singleton
-    fun provideCsvLocalDataSource(issueDao: CsvEntityDao): CsvLocalDataSource =
-        CsvLocalDataSourceImpl(issueDao)
+    fun provideCsvLocalDataSource(csvEntityDao: CsvEntityDao): CsvLocalDataSource =
+        CsvLocalDataSourceImpl(csvEntityDao)
 }

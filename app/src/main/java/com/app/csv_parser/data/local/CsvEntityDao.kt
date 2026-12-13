@@ -13,7 +13,7 @@ interface CsvEntityDao {
     fun getCsvRowSource(): PagingSource<Int, CsvRowEntity>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertAll(issues: List<CsvRowEntity>)
+    suspend fun insertAll(csvRows: List<CsvRowEntity>)
 
     @Query("DELETE FROM csv")
     suspend fun deleteAll()
