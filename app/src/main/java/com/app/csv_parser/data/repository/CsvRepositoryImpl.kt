@@ -25,7 +25,12 @@ class CsvRepositoryImpl @Inject constructor(
 ) : CsvRepository {
 
     override fun getCsvRows(): Flow<PagingData<CsvRow>> {
-        return Pager(PagingConfig(pageSize = 20)) { localDataSource.getCsvSource() }
+        return Pager(
+            config = PagingConfig(
+                pageSize = 20,
+                enablePlaceholders = false
+            )
+        ) { localDataSource.getCsvSource() }
             .flow
             .map { pagingData -> pagingData.map { it.toDomain() } }
     }
@@ -53,7 +58,7 @@ class CsvRepositoryImpl @Inject constructor(
 
         WorkInfo.State.SUCCEEDED -> SyncState.Completed(
             importedRows = outputData.getInt(CsvSyncWorker.KEY_IMPORTED, 0),
-            skippedRows = outputData.getInt( CsvSyncWorker.KEY_SKIPPED, 0),
+            skippedRows = outputData.getInt(CsvSyncWorker.KEY_SKIPPED, 0),
         )
 
         WorkInfo.State.FAILED -> SyncState.Failed(

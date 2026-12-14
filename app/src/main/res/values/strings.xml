@@ -1,3 +1,20 @@
 <resources>
-    <string name="app_name">csv-parser</string>
+    <string name="app_name">CSV Parser</string>
+    <string name="screen_title">Csv Parser</string>
+    <string name="idle_message">Download the issues file to see its content.</string>
+    <string name="fetch_content">Fetch content</string>
+    <string name="loading_message">Downloading…</string>
+    <string name="empty_message">The file has no valid rows to show.</string>
+    <string name="try_again">Try again</string>
+    <string name="header_rows">%1$d downloaded rows</string>
+    <string name="header_skipped">%1$d invalid rows skipped</string>
+    <string name="partial_load_message">Loading stopped: %1$s Showing the rows loaded so far.</string>
+    <string name="date_of_birth">Born %1$s</string>
+    <string name="issue_count">%1$d issues</string>
+    <string name="avatar_description">Avatar of %1$s</string>
+    <string name="error_network">No internet connection, or the connection was lost.</string>
+    <string name="error_server">The server couldn\'t provide the file.</string>
+    <string name="error_invalid_file">The file couldn\'t be read: it\'s empty or misses columns.</string>
+    <string name="error_storage">The data couldn\'t be saved on this device.</string>
+    <string name="error_unknown">Something went wrong.</string>
 </resources>
